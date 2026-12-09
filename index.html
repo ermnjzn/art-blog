@@ -160,7 +160,7 @@
     align-items: start;
   }
   .sp-study-list .copy { padding-top: 6px; }
-  .sp-study-list h3 { font:300 clamp(14px,2.8cqi,16px)/1.25 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; letter-spacing: -.012em; }
+  .sp-study-list .topic { color:var(--ink); font:300 clamp(20px,3.4cqi,24px)/1.25 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; letter-spacing: -.012em; }
 
 
 
@@ -252,12 +252,12 @@
     .sp-study-list .spread { gap:22px; }
   }
 
-  .sp-study-list .topic {
-    font:italic 400 clamp(20px,3.4cqi,24px)/1.3 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif;
+  .sp-study-list .post-date {
+    display:block;
+    font:italic 400 clamp(14px,2.8cqi,16px)/1.3 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif;
     color:#b24742;
   }
-  .sp-study-list .topic strong { font:inherit; color:inherit; }
-  .sp-study-list .copy > h3 + .topic { margin-top:8px; }
+  .sp-study-list .copy > .topic + .post-date { margin-top:8px; }
   .sp-study-list .notes, .sp-study-list .follow-up { font-size:12.5px; font-weight:300; line-height:1.68; }
   .sp-study-list .gallery { min-width:0; }
   .sp-study-list .stacked { padding:13px 13px 0 0; }
@@ -600,19 +600,13 @@ function bindStudies(root, posts, perPage) {
     const row = make('div','spread');
     const copy = make('div','copy');
     const date = post.date ? dates.format(new Date(post.date + 'T12:00:00')) : '';
-    const label = [date, post.title].filter(Boolean).join(' · ') || post.images[0]?.alt || 'Study ' + (index+1);
+    const label = [post.title, date].filter(Boolean).join(' · ') || post.images[0]?.alt || 'Study ' + (index+1);
     entry.setAttribute('aria-label', label);
+    if (post.title) copy.append(make('h3','topic',post.title));
     if (date) {
-      const heading = make('h3');
-      const time = make('time','',date);
+      const time = make('time','post-date',date);
       time.dateTime = post.date;
-      heading.append(time);
-      copy.append(heading);
-    }
-    if (post.title) {
-      const topic = make('div','topic');
-      topic.append(make('strong','',post.title));
-      copy.append(topic);
+      copy.append(time);
     }
     const extra = make('div','extra');
     const notes = make('p','notes',post.notes || post.next);
