@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Daily Art Studies · Sample journal</title><style>
-  /* Match the centered StrawPage canvas, the width of its HTML blocks,
-     and the 8px inset on each side of its header. */
+  /* The header and the native buttons share the same StrawPage canvas. */
+  html { overflow-y:scroll; }
   body {
     --canvas-width: 600px;
     --block-width: 89.25%;
@@ -12,10 +12,11 @@
     -webkit-text-size-adjust: 100%;
   }
   #mast {
-    width: calc(var(--block-width) - 16px);
-    width: calc(round(nearest, var(--block-width), 1px) - 16px);
+    container-type:inline-size;
+    width: var(--block-width);
+    width: round(nearest, var(--block-width), 1px);
     margin: 0 auto;
-    padding-top: calc(14.416667% + 8px);
+    padding-top: 14.416667%;
   }
   .test-note {
     text-align: center;
@@ -23,66 +24,70 @@
     letter-spacing: .09em;
     font: 400 10.5px/1.5 "Raleway", "Segoe UI", sans-serif;
     text-transform: uppercase;
-    padding: clamp(16px, 20% - 72px, 48px) 0 4px;
+    /* Space from the header divider to the journal label */
+    padding: clamp(44px, 11.5%, 68px) 0 4px;
   }
   .sp-study-list { --journal-limit: none; }
   .sp-study-list:focus { outline: none; }
-  #mast[hidden] + script + .test-note { padding-top: 14px; }
+  #mast[hidden] ~ .test-note { padding-top: 8px; }
   #mast[hidden] ~ .sp-study-list { width: 100%; }
 </style></head><body>
-<div id="mast"><header class="erm-page">
+<div id="mast">
+<header class="erm-page">
   <h1>Daily Art Studies</h1>
   <nav aria-label="Main">
-    <a href="https://ermnjzn.straw.page/home" target="_top">Home</a>
-    <a href="https://ermnjzn.straw.page/ocs" target="_top">OCs</a>
-    <a aria-current="page" href="https://ermnjzn.github.io/art-blog/" target="_top">Art Blog</a>
-    <a href="https://ermnjzn.straw.page/gallery" target="_top">Gallery</a>
+    <a href="https://ermnjzn.straw.page/home">HOME</a>
+    <a href="https://ermnjzn.straw.page/ocs">OCs</a>
+    <a aria-current="page" href="https://ermnjzn.github.io/art-blog/">ART BLOG</a>
+    <a href="https://ermnjzn.straw.page/gallery">GALLERY</a>
   </nav>
 </header>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap">
 <style>
-  :where(body) { font-family:"Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; font-weight:300; }
+  :where(body) { font-family:"Raleway","Helvetica Neue","Segoe UI",Arial,sans-serif; font-weight:300; }
+
   .erm-page {
-    box-sizing:border-box; container-type:inline-size; width:100%; margin:0 auto;
-    padding:0; border:0; border-bottom:1px solid #d2d2d2; background:transparent;
-    text-align:center; color:#30302f;
+    position:relative;
+    box-sizing:border-box;
+    height:21.814cqi;
+    margin:0 8px;
+    border-bottom:1px solid #d2d2d2;
+    color:#30302f; text-align:center;
     font-family:"Raleway","Helvetica Neue","Segoe UI",Arial,sans-serif;
   }
   .erm-page h1 {
-    margin:0; padding:8px 12px 0; text-align:center; text-transform:uppercase;
-    font:300 clamp(25px,6cqi,44px)/1.18 "Raleway","Helvetica Neue","Segoe UI Light","Segoe UI",sans-serif;
-    color:#30302f; letter-spacing:.035em; overflow-wrap:anywhere; text-wrap:balance;
+    position:absolute; inset-inline:0; top:7.172cqi;
+    transform:translateY(-50%); margin:0; padding:0;
+    font:300 clamp(16px,5.826cqi,44px)/1.18 "Raleway","Helvetica Neue","Segoe UI Light","Segoe UI",sans-serif;
+    letter-spacing:.035em; text-transform:uppercase;
   }
+  /* At full width the row is 292px wide on the 600px canvas.
+     Keep some room around the labels on narrow phones. */
   .erm-page nav {
-    display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
-    --tab-gap:clamp(26px,6.4cqi,46px); gap:0 var(--tab-gap); margin:0; padding:10px 8px 21px;
+    position:absolute; top:15.313cqi; left:50%;
+    transform:translate(-50%,-50%);
+    width:min(100%,clamp(222px,54.53cqi,292px));
+    height:min(44px,13cqi);
+    display:grid;
+    grid-template-columns:58fr 59fr 97fr 78fr;
+    align-items:stretch;
   }
   .erm-page nav a {
-    display:inline-flex; align-items:center; justify-content:center; min-height:44px;
-    padding:0; margin:0; border:0; background:transparent; text-decoration:none;
-    font:300 clamp(12px,2.1cqi,14px)/1.2 "Raleway","Helvetica Neue","Segoe UI",Arial,sans-serif;
-    letter-spacing:.085em; text-transform:uppercase; color:#707070; white-space:nowrap;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    font:300 clamp(10px,2.092cqi,11.2px)/1.2 "Raleway","Helvetica Neue","Segoe UI",Arial,sans-serif;
+    color:#707070; text-decoration:none; white-space:nowrap;
   }
-  .erm-page nav a + a { position:relative; }
+  .erm-page nav a:last-child { padding-inline-end:2px; }
+  /* Attach each divider to its link so they move together. */
   .erm-page nav a + a::before {
-    content:""; position:absolute; top:50%; left:calc(var(--tab-gap) / -2);
-    width:1px; height:.78em; background:#bcbcbc; transform:translateY(-50%); pointer-events:none;
+    content:""; position:absolute; left:0; top:50%;
+    width:1px; height:clamp(12px,2.84cqi,15.2px);
+    transform:translate(-50%,-50%); background:#696969; pointer-events:none;
   }
   .erm-page nav a[aria-current="page"] { font-weight:500; color:#222; }
-  .erm-page nav a[href]:hover { color:#151515; }
-  .erm-page nav a:focus-visible { outline:1px solid #333; outline-offset:3px; }
-  @container (max-width:520px) {
-    .erm-page h1 { padding-top:12px; }
-    .erm-page nav { --tab-gap:clamp(17px,6.4cqi,32px); padding:5px 6px 10px; }
-  }
-  @container (max-width:310px) {
-    .erm-page h1 { font-size:min(25px,8.25cqi); padding-inline:4px; }
-  }
-  @container (max-width:340px) {
-    .erm-page nav { --tab-gap:clamp(12px,5.5cqi,18px); padding-inline:2px; }
-    .erm-page nav a { font-size:clamp(10px,3.6cqi,12px); letter-spacing:.055em; }
-  }
-
+  .erm-page nav a:hover { color:#151515; }
+  .erm-page nav a:focus-visible { outline:1px solid #333; outline-offset:1px; }
 </style></div>
 <script>if(new URLSearchParams(location.search).get("embed")==="1") document.getElementById("mast").hidden=true;</script><div class="test-note">Sample journal &nbsp; / &nbsp; 3 studies</div><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap">
 <section class="sp-study-list" tabindex="-1" aria-label="Daily art studies">
@@ -157,7 +162,7 @@
   .sp-study-list :is(button:enabled,a):hover { color: var(--accent); }
 
   .sp-study-list .short-entry { border-bottom: 1px dashed #aaa; padding-bottom: 20px; }
-  .sp-study-list article { padding-top: 23px; }
+  .sp-study-list article { padding-top: 36px; }
   .sp-study-list .spread {
     display: grid;
     grid-template-columns: minmax(0,1.16fr) minmax(0,1fr);
@@ -192,7 +197,7 @@
     margin: 16px 0 4px;
   }
   .sp-study-list small { display: block; margin-top: 16px; font: 12px/1.6 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; color: #635f5b; }
-  .sp-study-list .toggle { display: flex; gap: 15px; width: 100%; min-height: 44px; font-size: 13px; margin: 4px 0 0; }
+  .sp-study-list .toggle { display: flex; gap: 15px; width: 100%; min-height: 44px; font-size: 13px; margin: 14px 0 0; }
   .sp-study-list .toggle::before {
     content: "";
     flex: 1;
@@ -200,7 +205,7 @@
     background: repeating-linear-gradient(to right, #a09e99 0 5px, transparent 5px 9px);
   }
   .sp-study-list .toggle span { color: var(--accent); font: 19px/1 Arial,sans-serif; margin-left: -8px; }
-  .sp-study-list nav { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 19px 0 26px; }
+  .sp-study-list nav { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 32px 0 42px; }
   .sp-study-list nav button { width: 48px; height: 44px; font: 26px/1 Arial,sans-serif; }
   .sp-study-list nav button:disabled { opacity: .24; cursor: default; }
   .sp-study-list output { font: 14px/1.5 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; word-spacing: .18em; }
@@ -227,12 +232,12 @@
     .sp-study-list .spread { grid-template-columns: 1fr; gap: 14px; }
     .sp-study-list .copy { padding: 0; }
     .sp-study-list .art { height: clamp(112px,36cqi,168px); }
-    .sp-study-list article { padding-top: 16px; }
+    .sp-study-list article { padding-top: 32px; }
   
   
   }
   .sp-study-list .copy { min-width:0; }
-  .sp-study-list .copy > * + * { margin-top:7px; }
+  .sp-study-list .copy > * + * { margin-top:12px; }
   .sp-study-list .copy > .post-actions { margin-top:6px; }
   .sp-study-list .copy > .post-actions:first-child { margin-top:0; }
   .sp-study-list .notes, .sp-study-list .follow-up {
@@ -253,8 +258,8 @@
   .sp-study-list .art:disabled { font:italic 14px "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; }
   .sp-study-list .extra:empty { display:none; }
   @container (max-width:460px) {
-    .sp-study-list .copy > * + * { margin-top:6px; }
-    .sp-study-list .spread { gap:10px; }
+    .sp-study-list .copy > * + * { margin-top:12px; }
+    .sp-study-list .spread { gap:22px; }
   }
 
   .sp-study-list .topic {
@@ -262,8 +267,8 @@
     color:#b24742;
   }
   .sp-study-list .topic strong { font:inherit; color:inherit; }
-  .sp-study-list .copy > h3 + .topic { margin-top:4px; }
-  .sp-study-list .notes, .sp-study-list .follow-up { font-size:12.5px; font-weight:300; line-height:1.48; }
+  .sp-study-list .copy > h3 + .topic { margin-top:8px; }
+  .sp-study-list .notes, .sp-study-list .follow-up { font-size:12.5px; font-weight:300; line-height:1.68; }
   .sp-study-list .gallery { min-width:0; }
   .sp-study-list .stacked { padding:13px 13px 0 0; }
   .sp-study-list .deck { position:relative; isolation:isolate; }
@@ -284,7 +289,7 @@
   .sp-study-list .open .stacked .art img { width:100%; height:100%; object-position:center!important; object-fit:contain; }
   .sp-study-list .gallery-controls {
     display:flex; align-items:center; justify-content:center; gap:6px;
-    margin:3px auto -5px; width:fit-content; user-select:none;
+    margin:9px auto 0; width:fit-content; user-select:none;
   }
   .sp-study-list .gallery-controls button {
     width:44px; height:40px; color:#49453f; cursor:pointer;
@@ -311,7 +316,7 @@
     .sp-study-list .open .stacked .art:enabled { height:clamp(205px,78cqi,360px); }
   }
 
-  .sp-study-list .study-find { margin:16px 0 0; }
+  .sp-study-list .study-find { margin:24px 0 0; }
   .sp-study-list .study-fields, .sp-study-list .study-feedback {
     display:flex; align-items:center; justify-content:space-between; gap:18px;
   }
@@ -335,15 +340,15 @@
   .sp-study-list .study-feedback { margin-top:5px; font-size:13px; color:#565451; }
   .sp-study-list .study-clear { color:#a3443d; min-height:35px; padding:0 3px; text-decoration:underline; text-underline-offset:3px; }
   @container (max-width:470px) {
-    .sp-study-list .study-find { margin-top:9px; }
-    .sp-study-list .study-fields { gap:10px; }
+    .sp-study-list .study-find { margin-top:20px; }
+    .sp-study-list .study-fields { gap:16px; }
     .sp-study-list .query-box { gap:6px; padding:0; }
     .sp-study-list .query-box, .sp-study-list .study-date { font-size:13px; height:42px; }
     .sp-study-list .study-date { width:132px; padding:0; }
     .sp-study-list .study-clear { min-height:42px; }
   }
   @container (max-width:330px) {
-    .sp-study-list .study-fields { flex-wrap:wrap; gap:0; }
+    .sp-study-list .study-fields { flex-wrap:wrap; gap:8px; }
     .sp-study-list .query-box { flex:1 0 100%; }
     .sp-study-list .study-date { min-width:132px; max-width:100%; }
   }
