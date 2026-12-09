@@ -80,7 +80,7 @@
   .erm-page nav a:focus-visible { outline:1px solid #333; outline-offset:1px; }
 </style></div>
 <script>if(new URLSearchParams(location.search).get("embed")==="1") document.getElementById("mast").hidden=true;</script>
-<section class="sp-study-list" tabindex="-1" aria-label="Daily art studies">
+<section class="sp-study-list" tabindex="-1" aria-label="ART STUFF">
   <div class="study-find" role="search" aria-label="Search art studies">
     <div class="study-fields">
       <label class="query-box">
@@ -160,7 +160,7 @@
     align-items: start;
   }
   .sp-study-list .copy { padding-top: 6px; }
-  .sp-study-list h3 { font:300 clamp(20px,3.4cqi,24px)/1.25 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; letter-spacing: -.012em; }
+  .sp-study-list h3 { font:300 clamp(14px,2.8cqi,16px)/1.25 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif; letter-spacing: -.012em; }
 
 
 
@@ -253,7 +253,7 @@
   }
 
   .sp-study-list .topic {
-    font:italic 400 clamp(14px,2.8cqi,16px)/1.3 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif;
+    font:italic 400 clamp(20px,3.4cqi,24px)/1.3 "Raleway","Helvetica Neue","Segoe UI","Arial",sans-serif;
     color:#b24742;
   }
   .sp-study-list .topic strong { font:inherit; color:inherit; }
@@ -676,7 +676,7 @@ function bindStudies(root, posts, perPage) {
   filterPage(0);
   return () => observer?.disconnect();
 }
-const posts = [{"title":"Testing","date":"2026-12-09","notes":"Testing Testing","next":"","images":[{"src":"art/4ed7c9a746de9d21465b2c69a551476a0684c2e2838925a3b9c8a771fa615b35.gif","alt":"","crop":50}]}];
+const posts = [];
 bindStudies(document.querySelector(".sp-study-list"),posts,2);
 </script>
 </body>
